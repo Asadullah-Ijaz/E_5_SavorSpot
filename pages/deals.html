@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curated Tasting Bundles &amp; Privilege Deals at SavorSpot, F-6 Markaz, Islamabad — specially priced spreads for midday lunches, candlelit date nights, and group feasts.">
+  <title>Deals &amp; Tasting Bundles | SavorSpot — F-6 Markaz, Islamabad</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared & Page Stylesheets -->
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/deals.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="SavorSpot Home — F-6 Markaz, Islamabad">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="16" stroke="currentColor" stroke-width="1.25"/>
+            <path d="M18 7.5L21 15L28.5 18L21 21L18 28.5L15 21L7.5 18L15 15L18 7.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SAVORSPOT</span>
+          <span class="brand-sub">F-6 Markaz &bull; Islamabad</span>
+        </span>
+      </a>
+
+      <!-- Desktop Primary Navigation (12-Page Structure) -->
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="menu.html">Menu</a></li>
+          <li><a class="nav-link active" href="deals.html" aria-current="page">Deals</a></li>
+          <li><a class="nav-link" href="reservations.html">Reservations</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-dropdown">
+            <button
+              type="button"
+              class="nav-link nav-dropdown-toggle"
+              id="nav-more-toggle"
+              aria-expanded="false"
+              aria-controls="nav-more-menu"
+            >
+              More
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <ul class="nav-dropdown-menu" id="nav-more-menu" hidden>
+              <li><a class="nav-dropdown-link" href="gallery.html">Gallery</a></li>
+              <li><a class="nav-dropdown-link" href="chefs-reviews.html">Chefs &amp; Reviews</a></li>
+              <li><a class="nav-dropdown-link" href="catering.html">Catering</a></li>
+              <li><a class="nav-dropdown-link" href="gift-cards.html">Gift Cards</a></li>
+              <li><a class="nav-dropdown-link" href="track-order.html">Track Order</a></li>
+              <li><a class="nav-dropdown-link" href="checkout.html">Checkout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Header Utility Actions -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cart-trigger"
+          id="cart-toggle-btn"
+          aria-label="Open dining bag"
+          aria-expanded="false"
+          aria-controls="savorCart"
+        >
+          <svg class="cart-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7a3 3 0 0 1 6 0"/>
+          </svg>
+          <span class="cart-trigger-label">Bag</span>
+          <span class="cart-badge" id="navCartCount" aria-live="polite">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="mobile-menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <span class="hamburger-line" aria-hidden="true"></span>
+          <span class="hamburger-line" aria-hidden="true"></span>
+          <span class="hamburger-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer (All 12 Pages) -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" hidden></div>
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="mobile-nav-header">
+        <span class="mobile-nav-eyebrow">SavorSpot Directory</span>
+        <button type="button" class="icon-close-btn" id="mobile-nav-close" aria-label="Close navigation menu">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a class="mobile-nav-link" href="../index.html">Home</a></li>
+        <li><a class="mobile-nav-link" href="menu.html">Menu</a></li>
+        <li><a class="mobile-nav-link active" href="deals.html" aria-current="page">Deals</a></li>
+        <li><a class="mobile-nav-link" href="reservations.html">Reservations</a></li>
+        <li><a class="mobile-nav-link" href="about.html">About</a></li>
+        <li><a class="mobile-nav-link" href="contact.html">Contact</a></li>
+        <li><a class="mobile-nav-link" href="checkout.html">Checkout</a></li>
+        <li><a class="mobile-nav-link" href="track-order.html">Track Order</a></li>
+        <li><a class="mobile-nav-link" href="gift-cards.html">Gift Cards</a></li>
+        <li><a class="mobile-nav-link" href="gallery.html">Gallery</a></li>
+        <li><a class="mobile-nav-link" href="chefs-reviews.html">Chefs &amp; Reviews</a></li>
+        <li><a class="mobile-nav-link" href="catering.html">Catering</a></li>
+      </ul>
+      <div class="mobile-nav-footer">
+        <p>F-6 Markaz, Islamabad</p>
+        <p>Open Daily &middot; 1:00 PM &ndash; 12:30 AM</p>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Deals Page Banner -->
+    <section class="deals-banner" aria-labelledby="deals-banner-heading">
+      <div class="deals-banner-ambient" aria-hidden="true"></div>
+      <div class="container deals-banner-inner">
+        <div class="deals-banner-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Curated Experiences
+          </p>
+          <h1 id="deals-banner-heading" class="deals-banner-title">Tasting Bundles &amp; Privilege Deals</h1>
+          <p class="deals-banner-lead">
+            Thoughtfully composed culinary pairings crafted for executive Islamabad lunches, intimate candlelit date nights, and celebratory group feasts&mdash;available inside our F-6 Markaz obsidian salon or dispatched warm in thermal stoneware.
+          </p>
+        </div>
+
+        <aside class="deals-privilege-card" aria-label="SavorSpot Tasting Privilege Details">
+          <div class="privilege-row">
+            <span class="privilege-label">Bundle Savings</span>
+            <strong class="privilege-value">Up to 20% Off &Agrave; La Carte</strong>
+          </div>
+          <div class="privilege-row">
+            <span class="privilege-label">Availability</span>
+            <strong class="privilege-value">Dine-In &amp; Thermal Dispatch</strong>
+          </div>
+          <div class="privilege-row">
+            <span class="privilege-label">Delivery Perk</span>
+            <strong class="privilege-value">Complimentary on All Bundles</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Occasion Filter Controls -->
+    <section class="deals-controls-section" aria-label="Filter tasting bundles by occasion">
+      <div class="container">
+        <div class="deals-controls-panel">
+          <div class="deals-filter-pills" id="deals-filter-pills" role="group" aria-label="Deal Occasions">
+            <button type="button" class="deals-filter-pill is-active" data-occasion="All" aria-pressed="true">
+              All Bundles
+            </button>
+            <button type="button" class="deals-filter-pill" data-occasion="Islamabad Lunch" aria-pressed="false">
+              Islamabad Lunch
+            </button>
+            <button type="button" class="deals-filter-pill" data-occasion="Date Night" aria-pressed="false">
+              Date Night
+            </button>
+            <button type="button" class="deals-filter-pill" data-occasion="Group Feast" aria-pressed="false">
+              Group Feast
+            </button>
+          </div>
+
+          <div class="deals-controls-meta">
+            <p class="deals-count-text" id="deals-results-count" aria-live="polite">
+              Showing all curated tasting bundles
+            </p>
+            <a class="text-link deals-menu-link" href="menu.html">
+              Explore Full Menu
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tasting Bundles Grid -->
+    <section class="deals-grid-section section-pad" aria-labelledby="deals-grid-heading">
+      <div class="container">
+        <h2 id="deals-grid-heading" class="sr-only">Curated Tasting Bundles and Privilege Deals</h2>
+
+        <div class="deals-grid" id="deals-grid">
+          <!-- Rendered dynamically by js/deals.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Bespoke Salon & Group Dining Note -->
+    <section class="deals-concierge-section" aria-labelledby="deals-concierge-heading">
+      <div class="container">
+        <div class="deals-concierge-card">
+          <div class="deals-concierge-copy">
+            <p class="eyebrow">Private Salon &amp; Bespoke Gatherings</p>
+            <h2 id="deals-concierge-heading" class="deals-concierge-title">Planning a Diplomatic Dinner or Corporate Table?</h2>
+            <p class="deals-concierge-desc">
+              Reserve our 14-seat Chef&rsquo;s Table in F-6 Markaz for custom multi-course tasting menus, or arrange insulated multi-course dispatch for executive boardrooms across Islamabad.
+            </p>
+          </div>
+          <div class="deals-concierge-actions">
+            <a class="btn btn-primary" href="reservations.html">Reserve a Table</a>
+            <a class="btn btn-secondary" href="catering.html">Explore Catering</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-Column Site Footer -->
+  <footer class="site-footer" aria-label="Footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand-logo footer-logo" href="../index.html">
+            <span class="brand-crest" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="32" height="32" rx="16" stroke="currentColor" stroke-width="1.25"/>
+                <path d="M18 7.5L21 15L28.5 18L21 21L18 28.5L15 21L7.5 18L15 15L18 7.5Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">SAVORSPOT</span>
+              <span class="brand-sub">F-6 Markaz &bull; Islamabad</span>
+            </span>
+          </a>
+          <p class="footer-tagline">
+            An obsidian and espresso fine-dining sanctuary bringing wood-fired craftsmanship and insulated artisanal delivery to Islamabad.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">F-6 Markaz &amp; Hours</h3>
+          <address class="footer-address">
+            <p>Street 7, Block B, F-6 Markaz (Super Market)</p>
+            <p>Islamabad, 44000, Pakistan</p>
+            <p><a href="tel:+92512824910">+92 (51) 282-4910</a></p>
+            <p><a href="mailto:concierge@savorspot.pk">concierge@savorspot.pk</a></p>
+          </address>
+          <ul class="footer-hours">
+            <li><span>Mon &ndash; Thu</span><span>1:00 PM &ndash; 11:30 PM</span></li>
+            <li><span>Fri &ndash; Sun</span><span>1:00 PM &ndash; 12:30 AM</span></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Culinary &amp; Dining</h3>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="reservations.html">Reservations</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="chefs-reviews.html">Chefs &amp; Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">House &amp; Orders</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="catering.html">Catering</a></li>
+            <li><a href="gift-cards.html">Gift Cards</a></li>
+            <li><a href="track-order.html">Track Order</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year">2026</span> SavorSpot Islamabad. All rights reserved.</p>
+        <p class="footer-note">Obsidian &amp; Espresso Culinary House &middot; F-6 Markaz</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Interactive Bag Drawer (#savorCart) -->
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside
+    class="cart-drawer"
+    id="savorCart"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    hidden
+  >
+    <div class="cart-drawer-header">
+      <div>
+        <p class="cart-drawer-eyebrow">Artisanal Dispatch</p>
+        <h2 id="cart-drawer-title" class="cart-drawer-title">Your Dining Bag</h2>
+      </div>
+      <button type="button" class="icon-close-btn" id="cart-close-btn" aria-label="Close dining bag">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="cart-drawer-body" id="cart-items-container">
+      <!-- Populated dynamically from localStorage ("savorCart") -->
+    </div>
+
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="cart-delivery-progress" id="cart-delivery-box">
+        <p class="cart-delivery-note" id="cart-delivery-note">
+          Add PKR 4,500 more for complimentary insulated delivery in Islamabad.
+        </p>
+        <div class="cart-progress-track" aria-hidden="true">
+          <div class="cart-progress-fill" id="cart-delivery-progress"></div>
+        </div>
+      </div>
+
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">PKR 0</strong>
+      </div>
+
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-primary btn-full" id="cart-checkout-btn">
+          Proceed to Checkout
+        </button>
+        <div class="cart-secondary-actions">
+          <a class="btn btn-ghost" href="menu.html">Full Menu</a>
+          <button type="button" class="btn btn-ghost btn-danger-text" id="cart-clear-btn">Clear Bag</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Deals Page JavaScript -->
+  <script src="../js/deals.js"></script>
+</body>
+</html>
