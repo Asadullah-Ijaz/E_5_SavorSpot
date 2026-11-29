@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Send a luxury SavorSpot Digital Gift Card for fine wood-fired dining and espresso gastronomy at F-6 Markaz, Islamabad.">
+  <title>Digital Gift Cards | SavorSpot Islamabad</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/gift-cards.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to gift card configurator</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="SavorSpot Home">
+        <span class="brand-crest" aria-hidden="true">S</span>
+        <span class="brand-text">
+          <span class="brand-name">SavorSpot</span>
+          <span class="brand-location">F-6 Markaz · Islamabad</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="menu.html">Menu</a></li>
+          <li><a class="nav-link" href="deals.html">Deals</a></li>
+          <li><a class="nav-link" href="reservations.html">Reservations</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="nav-link" href="checkout.html">Checkout</a></li>
+          <li><a class="nav-link" href="track-order.html">Track Order</a></li>
+          <li><a class="nav-link is-active" href="gift-cards.html" aria-current="page">Gift Cards</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cart-trigger"
+          id="cartDrawerToggle"
+          aria-controls="savorCart"
+          aria-expanded="false"
+          aria-label="Open order bag drawer"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7a3 3 0 0 1 6 0"/>
+          </svg>
+          <span class="cart-trigger-label">Bag</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="mobileMenuToggle"
+          aria-controls="primaryNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="gift-hero" aria-labelledby="giftHeroHeading">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Obsidian Privilege · F-6 Markaz, Islamabad</p>
+          <h1 id="giftHeroHeading">Digital Gift Cards</h1>
+          <p class="hero-subtitle">
+            Share an evening of oak-fired steaks, truffle risottos, and single-origin espresso patisserie. Personalize your digital card below and add it straight to your bag.
+          </p>
+        </div>
+
+        <ul class="hero-perks" aria-label="Gift card benefits">
+          <li>
+            <span class="perk-label">Delivery</span>
+            <strong>Instant Digital Pass</strong>
+          </li>
+          <li>
+            <span class="perk-label">Validity</span>
+            <strong>Dine-In &amp; Islamabad Delivery</strong>
+          </li>
+          <li>
+            <span class="perk-label">Expiration</span>
+            <strong>No Expiry Date</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="gift-workspace" aria-label="Gift Card Configurator and Live Preview">
+      <div class="container gift-grid">
+        <!-- Left Column: Configurator Form -->
+        <div class="gift-form-column">
+          <form id="giftCardForm" novalidate>
+            <!-- Design Theme -->
+            <article class="luxury-card">
+              <header class="card-header">
+                <div>
+                  <p class="card-kicker">Step 01 · Aesthetic</p>
+                  <h2 class="card-title">Select Card Edition</h2>
+                </div>
+              </header>
+
+              <div class="theme-options" role="radiogroup" aria-label="Gift Card Design Edition">
+                <label class="theme-option is-selected" for="themeObsidianGold">
+                  <input type="radio" id="themeObsidianGold" name="cardTheme" value="obsidian-gold" checked>
+                  <span class="theme-swatch swatch-obsidian" aria-hidden="true"></span>
+                  <span class="theme-name">Obsidian Reserve</span>
+                  <span class="theme-desc">Charcoal matte &amp; 24k gold crest</span>
+                </label>
+
+                <label class="theme-option" for="themeEspressoRoast">
+                  <input type="radio" id="themeEspressoRoast" name="cardTheme" value="espresso-roast">
+                  <span class="theme-swatch swatch-espresso" aria-hidden="true"></span>
+                  <span class="theme-name">Espresso Velvet</span>
+                  <span class="theme-desc">Roasted mahogany &amp; champagne trim</span>
+                </label>
+
+                <label class="theme-option" for="themeChampagneSoir">
+                  <input type="radio" id="themeChampagneSoir" name="cardTheme" value="champagne-soir">
+                  <span class="theme-swatch swatch-champagne" aria-hidden="true"></span>
+                  <span class="theme-name">Champagne Soirée</span>
+                  <span class="theme-desc">Burnished gold &amp; obsidian lettering</span>
+                </label>
+              </div>
+            </article>
+
+            <!-- Amount Selector -->
+            <article class="luxury-card">
+              <header class="card-header">
+                <div>
+                  <p class="card-kicker">Step 02 · Value</p>
+                  <h2 class="card-title">Choose Gift Amount (PKR)</h2>
+                </div>
+                <span class="status-pill" id="selectedAmountPill">PKR 5,000</span>
+              </header>
+
+              <div class="amount-grid" role="radiogroup" aria-label="Preset Gift Card Amounts">
+                <button type="button" class="amount-chip" data-amount="2500">PKR 2,500</button>
+                <button type="button" class="amount-chip is-selected" data-amount="5000">PKR 5,000</button>
+                <button type="button" class="amount-chip" data-amount="10000">PKR 10,000</button>
+                <button type="button" class="amount-chip" data-amount="15000">PKR 15,000</button>
+                <button type="button" class="amount-chip" data-amount="25000">PKR 25,000</button>
+                <button type="button" class="amount-chip" data-amount="custom" id="customAmountToggle">Custom</button>
+              </div>
+
+              <div class="custom-amount-wrap" id="customAmountWrap" hidden>
+                <label for="customAmountInput">Custom Amount (PKR 1,000 – PKR 100,000)</label>
+                <input
+                  type="number"
+                  id="customAmountInput"
+                  name="customAmount"
+                  min="1000"
+                  max="100000"
+                  step="100"
+                  placeholder="Enter amount in PKR, e.g. 7500"
+                >
+                <p class="field-error" id="customAmountError" role="alert"></p>
+              </div>
+            </article>
+
+            <!-- Personalization -->
+            <article class="luxury-card">
+              <header class="card-header">
+                <div>
+                  <p class="card-kicker">Step 03 · Dedication</p>
+                  <h2 class="card-title">Personalize Your Gift</h2>
+                </div>
+              </header>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="recipientName">Recipient Name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="recipientName"
+                    name="recipientName"
+                    placeholder="e.g., Zara Mansoor"
+                    required
+                  >
+                  <p class="field-error" id="recipientNameError" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="senderName">From (Your Name) <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="senderName"
+                    name="senderName"
+                    placeholder="e.g., Omar Farooq"
+                    required
+                  >
+                  <p class="field-error" id="senderNameError" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="recipientEmail">Recipient Email <span class="optional">(Optional)</span></label>
+                  <input
+                    type="email"
+                    id="recipientEmail"
+                    name="recipientEmail"
+                    placeholder="recipient@example.com"
+                  >
+                  <p class="field-error" id="recipientEmailError" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <label for="giftOccasion">Occasion</label>
+                  <select id="giftOccasion" name="giftOccasion">
+                    <option value="Chef's Celebration">Chef's Celebration</option>
+                    <option value="Birthday Evening">Birthday Evening</option>
+                    <option value="Anniversary Dinner">Anniversary Dinner</option>
+                    <option value="Heartfelt Thank You">Heartfelt Thank You</option>
+                    <option value="Corporate Appreciation">Corporate Appreciation</option>
+                  </select>
+                </div>
+
+                <div class="form-field form-field-full">
+                  <div class="label-row">
+                    <label for="giftMessage">Personal Message <span class="optional">(Optional)</span></label>
+                    <span class="char-count" id="messageCharCount">0 / 180</span>
+                  </div>
+                  <textarea
+                    id="giftMessage"
+                    name="giftMessage"
+                    rows="3"
+                    maxlength="180"
+                    placeholder="Write a warm invitation for dinner at SavorSpot F-6 Markaz..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary btn-block" id="addGiftCardBtn">
+                  Add Gift Card to Bag · PKR 5,000
+                </button>
+                <a class="btn btn-outline" href="checkout.html">Go to Checkout</a>
+              </div>
+            </article>
+          </form>
+        </div>
+
+        <!-- Right Column: Sticky Live Preview -->
+        <aside class="gift-preview-column" aria-label="Live Gift Card Preview">
+          <article class="luxury-card preview-shell">
+            <header class="card-header">
+              <div>
+                <p class="card-kicker">Live Preview</p>
+                <h2 class="card-title">Digital Card Face</h2>
+              </div>
+              <span class="status-pill" id="previewThemeLabel">Obsidian Reserve</span>
+            </header>
+
+            <div class="gift-card-stage">
+              <article
+                class="digital-gift-card"
+                id="giftCardPreview"
+                data-theme="obsidian-gold"
+                aria-label="Live digital gift card preview"
+              >
+                <div class="card-top-row">
+                  <div class="card-brand-lockup">
+                    <span class="card-crest" aria-hidden="true">S</span>
+                    <div>
+                      <span class="card-brand">SavorSpot</span>
+                      <span class="card-sub">F-6 Markaz · Islamabad</span>
+                    </div>
+                  </div>
+                  <span class="card-occasion-pill" id="previewOccasion">Chef's Celebration</span>
+                </div>
+
+                <div class="card-value-block">
+                  <span class="card-value-label">Privilege Balance</span>
+                  <strong class="card-value-amount" id="previewAmount">PKR 5,000</strong>
+                </div>
+
+                <p class="card-message-quote" id="previewMessage">
+                  “Enjoy an unforgettable evening of wood-fired dining and espresso gastronomy.”
+                </p>
+
+                <div class="card-bottom-row">
+                  <div>
+                    <span class="card-meta-key">Prepared For</span>
+                    <strong class="card-meta-val" id="previewRecipient">Honored Guest</strong>
+                  </div>
+                  <div class="card-sender-col">
+                    <span class="card-meta-key">With Compliments From</span>
+                    <strong class="card-meta-val" id="previewSender">SavorSpot Patron</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="preview-summary-note">
+              <p>
+                <strong>How It Works:</strong> After checkout on <a href="checkout.html">Checkout</a>, your gift card appears in your order receipt and can be redeemed in-lounge at F-6 Markaz or online.
+              </p>
+            </div>
+          </article>
+
+          <article class="luxury-card redemption-card">
+            <p class="card-kicker">Privilege Terms</p>
+            <h2 class="card-title">Redemption Highlights</h2>
+            <ul class="redemption-list">
+              <li>Redeemable across dine-in tables, chef tasting deals, and Islamabad delivery orders.</li>
+              <li>Partial balances remain active for future visits at Street 7, F-6 Markaz.</li>
+              <li>Complimentary priority seating note when presenting a card of PKR 10,000 or more.</li>
+            </ul>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section class="footer-brand" aria-label="SavorSpot Location and Hours">
+        <a class="brand footer-brand-link" href="../index.html">
+          <span class="brand-crest" aria-hidden="true">S</span>
+          <span class="brand-text">
+            <span class="brand-name">SavorSpot</span>
+            <span class="brand-location">Obsidian &amp; Espresso Dining</span>
+          </span>
+        </a>
+        <p class="footer-copy">
+          Wood-fired culinary craft and espresso-infused gastronomy in the heart of F-6 Markaz, Super Market, Islamabad.
+        </p>
+        <p class="footer-meta">Open Daily: 12:00 PM – 12:30 AM · +92 51 282 4910</p>
+      </section>
+
+      <nav class="footer-nav" aria-label="Dining Navigation">
+        <h2 class="footer-heading">Dining</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="deals.html">Chef Deals</a></li>
+          <li><a href="reservations.html">Reservations</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-nav" aria-label="Guest Services">
+        <h2 class="footer-heading">Guest Services</h2>
+        <ul>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+          <li><a href="track-order.html">Track Order</a></li>
+          <li><a href="gift-cards.html">Gift Cards</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 SavorSpot Islamabad. F-6 Markaz, Super Market.</p>
+    </div>
+  </footer>
+
+  <!-- Shared #savorCart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop" hidden></div>
+  <aside
+    id="savorCart"
+    class="cart-drawer"
+    aria-hidden="true"
+    aria-labelledby="cartDrawerTitle"
+    tabindex="-1"
+  >
+    <header class="drawer-header">
+      <div>
+        <p class="card-kicker">SavorSpot Bag</p>
+        <h2 id="cartDrawerTitle">Your Order</h2>
+      </div>
+      <button type="button" class="icon-btn" id="closeCartDrawer" aria-label="Close order bag">
+        &times;
+      </button>
+    </header>
+
+    <div class="drawer-body" id="drawerCartItems"></div>
+
+    <footer class="drawer-footer">
+      <div class="drawer-subtotal-row">
+        <span>Subtotal</span>
+        <strong id="drawerSubtotal">PKR 0</strong>
+      </div>
+      <div class="drawer-actions">
+        <a class="btn btn-primary btn-block" href="checkout.html">Proceed to Checkout</a>
+        <a class="btn btn-ghost btn-block" href="menu.html">Explore Menu</a>
+      </div>
+    </footer>
+  </aside>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/gift-cards.js" defer></script>
+</body>
+</html>
