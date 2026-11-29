@@ -104,6 +104,14 @@
         navToggle.setAttribute("aria-expanded", "false");
       });
     });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
+        siteNav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.focus();
+      }
+    });
   }
 
   /* --------------------------------------------------------------------------
