@@ -7,7 +7,7 @@ A multi-page restaurant web application built with vanilla **HTML5**, **CSS3**, 
 
 * **Live Website:** https://asadullah-ijaz.github.io/E_5_SavorSpot/
 * **GitHub Repository:** https://github.com/Asadullah-Ijaz/E_5_SavorSpot
-* **Order / Feedback / Reservation Form: https://docs.google.com/forms/d/e/1FAIpQLSdyO7ulsKjE-7szD6TTQAYfsGGKEtAdG1BNiy0-QAqqMA2GmQ/viewform?usp=sharing&ouid=117022917759090991429
+* **Order / Feedback / Reservation Form: https://docs.google.com/forms/d/e/1FAIpQLSdyO7ulsKjE-7szD6TTQAYfsGGKEtAdG1BNiy0-QAqqMA2GmQ/viewform?usp=send_form
 
 ## Key Features & Pages
 
