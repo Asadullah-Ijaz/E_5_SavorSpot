@@ -14,36 +14,21 @@
   const FREE_DELIVERY_THRESHOLD = 4500;
 
   /**
-   * Builds a bespoke obsidian-and-gold SVG illustration data URI for dishes
-   * that do not map to a dedicated photograph in images/, avoiding 404 requests.
+   * Resolves a canonical repo-root image path (e.g., "images/dish.jpg")
+   * to a relative URL usable from pages/menu.html ("../images/dish.jpg").
    */
-  function createCourseIllustration(monogram, subtitle, motifType) {
-    const motifMap = {
-      plate:
-        '<circle cx="200" cy="145" r="74" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.2"/><circle cx="200" cy="145" r="56" stroke="#e7c68e" stroke-opacity="0.65" stroke-width="1" stroke-dasharray="4 5"/>',
-      coupe:
-        '<path d="M164 108h72c-2 29-16 48-36 48s-34-19-36-48Z" stroke="#e7c68e" stroke-opacity="0.7" stroke-width="1.4"/><path d="M200 156v42M178 198h44" stroke="#d4af37" stroke-opacity="0.6" stroke-width="1.4" stroke-linecap="round"/>',
-      pastry:
-        '<path d="M144 176l56-68 56 68H144Z" stroke="#e7c68e" stroke-opacity="0.65" stroke-width="1.3" stroke-linejoin="round"/><circle cx="200" cy="148" r="46" stroke="#d4af37" stroke-opacity="0.28" stroke-width="1"/>'
-    };
-
-    const motif = motifMap[motifType] || motifMap.plate;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
-      <defs>
-        <radialGradient id="g" cx="50%" cy="42%" r="60%">
-          <stop offset="0%" stop-color="#2a2019"/>
-          <stop offset="58%" stop-color="#15100d"/>
-          <stop offset="100%" stop-color="#0a0807"/>
-        </radialGradient>
-      </defs>
-      <rect width="400" height="300" fill="url(#g)"/>
-      <rect x="16" y="16" width="368" height="268" rx="8" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="1"/>
-      ${motif}
-      <text x="200" y="156" text-anchor="middle" fill="#e7c68e" font-family="Georgia, serif" font-size="34" font-style="italic">${monogram}</text>
-      <text x="200" y="246" text-anchor="middle" fill="#c5b8a8" font-family="sans-serif" font-size="11" letter-spacing="3">${subtitle.toUpperCase()}</text>
-    </svg>`;
-
-    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  function resolveMenuImageSrc(imagePath) {
+    const raw = String(imagePath || "").trim();
+    if (!raw) return "../images/ambiance-dining.jpg";
+    if (
+      raw.startsWith("../") ||
+      raw.startsWith("/") ||
+      raw.startsWith("data:") ||
+      /^https?:\/\//i.test(raw)
+    ) {
+      return raw;
+    }
+    return `../${raw.replace(/^\.?\//, "")}`;
   }
 
   /** Complete SavorSpot Islamabad seasonal menu catalog */
@@ -56,7 +41,6 @@
       tag: "Wood-Fired Main",
       price: 6400,
       image: "images/dish-lamb-rack.jpg",
-      previewSrc: "../images/dish-lamb-rack.jpg",
       description:
         "Herb-crusted prime rack seared over aged olive wood, paired with black garlic pomme purée, confit shallots, and 18-hour rosemary jus.",
       ingredients: "Salt Range lamb rack, black garlic, olive wood ember, rosemary jus, confit shallots",
@@ -69,7 +53,6 @@
       tag: "House Signature",
       price: 5200,
       image: "images/dish-duck-magret.jpg",
-      previewSrc: "../images/dish-duck-magret.jpg",
       description:
         "Crisp-skinned duck breast lacquered in single-origin Arabica reduction, served alongside spiced fig compote and braised celeriac fondant.",
       ingredients: "Duck magret, single-origin Arabica glaze, black fig compote, celeriac fondant",
@@ -81,8 +64,7 @@
       category: "Signature Mains",
       tag: "Prime Cut",
       price: 7850,
-      image: "images/hero-feast.jpg",
-      previewSrc: "../images/hero-feast.jpg",
+      image: "images/dish-hearth-ribeye.jpg",
       description:
         "28-day dry-aged prime ribeye kissed by live embers, finished with smoked sea salt, charred baby leeks, and roasted bone marrow demi-glace.",
       ingredients: "Dry-aged ribeye, roasted bone marrow, charred leeks, Sarawak peppercorn jus",
@@ -94,8 +76,7 @@
       category: "Signature Mains",
       tag: "Coastal Hearth",
       price: 6900,
-      image: "images/ambiance-dining.jpg",
-      previewSrc: createCourseIllustration("SB", "Gilgit Saffron • Sea Bass", "plate"),
+      image: "images/dish-saffron-seabass.jpg",
       description:
         "Pan-roasted Chilean sea bass glazed in delicate white miso, served over braised fennel bulb and luminous Gilgit saffron velouté.",
       ingredients: "Chilean sea bass, Gilgit saffron, white miso, braised fennel, preserved lemon",
@@ -109,8 +90,7 @@
       category: "Small Plates",
       tag: "Foraged Start",
       price: 2450,
-      image: "images/ambiance-dining.jpg",
-      previewSrc: createCourseIllustration("MT", "Swat Morels • Truffle", "plate"),
+      image: "images/dish-morel-tartlet.jpg",
       description:
         "Crisp buckwheat tartlet filled with sautéed Swat valley wild morels, whipped aged Comté mousse, shaved black truffle, and lemon thyme oil.",
       ingredients: "Swat wild morels, black truffle, aged Comté, buckwheat pastry, thyme oil",
@@ -122,8 +102,7 @@
       category: "Small Plates",
       tag: "Artisanal Cold",
       price: 2650,
-      image: "images/ambiance-dining.jpg",
-      previewSrc: createCourseIllustration("BF", "Smoked Burrata • Fig", "plate"),
+      image: "images/dish-smoked-burrata.jpg",
       description:
         "Creamy artisanal burrata infused with cold olive-wood smoke, Margalla wildflower honey, blistered black figs, and toasted pistachio dukkah.",
       ingredients: "Artisanal burrata, Margalla wild honey, black figs, roasted pistachio dukkah",
@@ -135,8 +114,7 @@
       category: "Small Plates",
       tag: "Hearth Starter",
       price: 3200,
-      image: "images/ambiance-dining.jpg",
-      previewSrc: createCourseIllustration("OH", "Charred Octopus • Harissa", "plate"),
+      image: "images/dish-charred-octopus.jpg",
       description:
         "Tender wood-grilled octopus resting over smoked chickpea mousseline, house rose harissa oil, crispy capers, and charred lemon.",
       ingredients: "Grilled octopus, smoked chickpea, Damask rose harissa, crispy capers",
@@ -148,8 +126,7 @@
       category: "Small Plates",
       tag: "Cured & Seared",
       price: 2950,
-      image: "images/ambiance-dining.jpg",
-      previewSrc: createCourseIllustration("BC", "Beef Carpaccio • Garlic", "plate"),
+      image: "images/dish-hearth-ribeye.jpg",
       description:
         "Paper-thin seared prime tenderloin crowned with 24-month aged Parmigiano shards, black garlic emulsion, wild rocket, and walnut oil.",
       ingredients: "Prime beef tenderloin, black garlic aioli, Parmigiano Reggiano, walnut oil",
@@ -164,7 +141,6 @@
       tag: "Patisserie Finale",
       price: 2150,
       image: "images/dish-valrhona-torte.jpg",
-      previewSrc: "../images/dish-valrhona-torte.jpg",
       description:
         "Warm dark chocolate ganache, caramelized hazelnut praline, house-churned espresso gelato, and delicate edible gold leaf.",
       ingredients: "70% Valrhona couverture, roasted hazelnut praline, espresso gelato, gold leaf",
@@ -177,7 +153,6 @@
       tag: "Artisanal Pastry",
       price: 1950,
       image: "images/dish-valrhona-torte.jpg",
-      previewSrc: createCourseIllustration("MF", "Saffron • Pistachio", "pastry"),
       description:
         "Caramelized inverted puff pastry layered with Gilgit saffron diplomat cream, green cardamom chantilly, and crushed roasted pistachios.",
       ingredients: "Inverted puff pastry, Gilgit saffron, green cardamom, roasted pistachios",
@@ -190,7 +165,6 @@
       tag: "Salon Classic",
       price: 1750,
       image: "images/dish-valrhona-torte.jpg",
-      previewSrc: createCourseIllustration("PC", "Burnt Honey • Espresso", "pastry"),
       description:
         "Silky single-origin espresso cream set gently and finished with torched Margalla wild honey tuile, sea-salt caramel, and cocoa nib crumble.",
       ingredients: "Single-origin espresso, Margalla wild honey, sea-salt caramel, cacao nibs",
@@ -204,8 +178,7 @@
       category: "Beverages",
       tag: "Zero-Proof Craft",
       price: 950,
-      image: "images/ambiance-dining.jpg",
-      previewSrc: createCourseIllustration("ET", "Rosemary • Espresso", "coupe"),
+      image: "images/dish-espresso-tonic.jpg",
       description:
         "Double ristretto of Ethiopian Yirgacheffe pulled over crisp botanical tonic water, charred rosemary smoke, and candied blood orange.",
       ingredients: "Ethiopian ristretto, botanical quinine tonic, charred rosemary, blood orange",
@@ -218,7 +191,6 @@
       tag: "Botanical Infusion",
       price: 1100,
       image: "images/ambiance-dining.jpg",
-      previewSrc: createCourseIllustration("RS", "Saffron • Damask Rose", "coupe"),
       description:
         "Cold-brewed white tea infused with Gilgit saffron threads, aromatic Damask rosewater, sparkling spring water, and pink peppercorn.",
       ingredients: "Silver needle white tea, Gilgit saffron, Damask rosewater, pink peppercorn",
@@ -230,8 +202,7 @@
       category: "Beverages",
       tag: "House Roastery",
       price: 1250,
-      image: "images/ambiance-dining.jpg",
-      previewSrc: createCourseIllustration("OR", "Single-Origin Roast", "coupe"),
+      image: "images/dish-espresso-tonic.jpg",
       description:
         "Hand-poured single-origin Arabica served with spiced cardamom demerara syrup and a house-made 70% dark chocolate espresso truffle.",
       ingredients: "Single-origin Arabica, green cardamom syrup, 70% Valrhona espresso truffle",
@@ -359,15 +330,16 @@
     dishesGrid.innerHTML = filtered
       .map((dish, index) => {
         const delayMs = Math.min(index * 40, 240);
+        const imageSrc = resolveMenuImageSrc(dish.image);
         return `
           <article class="dish-card" data-dish-id="${escapeHTML(dish.id)}" style="animation-delay: ${delayMs}ms">
             <div class="dish-media">
               <img
-                src="${escapeHTML(dish.previewSrc)}"
+                src="${escapeHTML(imageSrc)}"
                 alt="${escapeHTML(dish.name)} — ${escapeHTML(dish.category)}"
                 class="dish-img"
                 loading="lazy"
-                onerror="this.parentElement.classList.add('is-fallback'); this.remove();"
+                onerror="this.onerror=null; this.parentElement.classList.add('is-fallback'); this.remove();"
               >
               <div class="dish-fallback" aria-hidden="true"><span>${escapeHTML(dish.tag)}</span></div>
               <div class="dish-badges">
@@ -535,6 +507,14 @@
   /* ------------------------------------------------------------------------
      Render Cart Drawer (#savorCart) & Delivery Progress
      ------------------------------------------------------------------------ */
+  function resolveCartItemImage(item) {
+    if (item && item.image) {
+      return resolveMenuImageSrc(item.image);
+    }
+    const matchedDish = item && MENU_DISHES.find((entry) => entry.id === item.id);
+    return resolveMenuImageSrc(matchedDish ? matchedDish.image : "images/ambiance-dining.jpg");
+  }
+
   function renderCart() {
     const cart = readCart();
     const totalCount = cart.reduce((sum, item) => sum + Number(item.quantity), 0);
@@ -592,8 +572,20 @@
     cartItemsContainer.innerHTML = cart
       .map((item) => {
         const lineTotal = Number(item.price) * Number(item.quantity);
+        const thumbSrc = resolveCartItemImage(item);
+        const fallbackInitial = (item.name || "S").trim().charAt(0).toUpperCase();
         return `
-          <div class="cart-item" data-cart-id="${escapeHTML(item.id)}">
+          <div class="cart-item cart-item--with-thumb" data-cart-id="${escapeHTML(item.id)}">
+            <div class="cart-item-thumb-wrap">
+              <img
+                src="${escapeHTML(thumbSrc)}"
+                alt="${escapeHTML(item.name)}"
+                class="cart-item-thumb"
+                loading="lazy"
+                onerror="this.onerror=null; this.parentElement.classList.add('is-fallback'); this.remove();"
+              >
+              <span class="cart-item-thumb-fallback" aria-hidden="true">${escapeHTML(fallbackInitial)}</span>
+            </div>
             <div class="cart-item-info">
               <span class="cart-item-cat">${escapeHTML(item.category || "Signature Plate")}</span>
               <h3 class="cart-item-name">${escapeHTML(item.name)}</h3>
